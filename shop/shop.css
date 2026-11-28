@@ -1,0 +1,36 @@
+* {box-sizing:border-box}
+html,body {margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#061833;color:white;font-family:Arial,sans-serif}
+#stage {position:fixed;inset:0;isolation:isolate;overflow:hidden;container-type:size;-webkit-tap-highlight-color:transparent}
+img,video {-webkit-user-drag:none}
+button {touch-action:manipulation}
+:focus-visible {outline:3px solid #fff;outline-offset:-3px}
+@media(any-pointer:fine){#stage button:enabled{cursor:pointer}}
+.shop-scene,.shop-frame,.shop-hits {position:absolute;inset:0;width:100%;height:100%}
+.shop-scene {container-type:size;user-select:none;-webkit-user-select:none;overflow:hidden;background:#095e9e;touch-action:none}
+.shop-frame {object-fit:fill;pointer-events:none}
+.shop-patch,.shop-hit {position:absolute}
+.shop-patch {pointer-events:none}
+.shop-hit {padding:0;border:0;background:transparent;border-radius:.4cqw}
+.shop-hit.card {appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent}
+.shop-card-coupon {
+  position:absolute;right:.15cqw;top:8%;padding:.24cqw .38cqw .23cqw .68cqw;
+  display:grid;justify-items:end;gap:.08cqw;
+  background:linear-gradient(110deg,#b21136,#e72544);color:white;
+  clip-path:polygon(10% 0,100% 0,100% 100%,0 100%);
+  box-shadow:inset 0 -.16cqw #900c2d;
+  font:italic 900 .69cqw/1 'Coupon Archivo',Arial,sans-serif;
+  text-transform:uppercase;white-space:nowrap;
+}
+.shop-card-coupon strong {font:inherit;font-size:.96cqw}
+.shop-scene .coupon-badge {width:28%;right:2%;bottom:9%}
+.shop-scene .coupon-badge-title {font-size:4.35cqw}
+.shop-flyout {position:absolute;inset:0;display:grid;place-items:center;background:#00152ba6;z-index:20}
+.shop-flyout section {position:relative;background:#103065;color:white;border-radius:1rem;padding:1.4rem;min-width:min(27rem,85vw);width:min(32rem,88vw);max-height:84%;overflow:auto;box-shadow:0 1rem 3rem #00122a88}
+.shop-flyout header {display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.shop-flyout h2 {font:italic 900 clamp(18px,2.5vw,28px) 'Coupon Archivo',Arial,sans-serif;text-transform:uppercase;margin:0}
+.shop-flyout button,.shop-flyout input {font:700 16px Arial,sans-serif;border:0;border-radius:.5rem;padding:.75rem 1rem}
+.shop-flyout button {background:#d9edff;color:#102d52}
+.shop-flyout input {margin:.8rem 0;width:100%}
+.shop-results {display:grid;gap:.35rem;margin-top:.6rem}
+.shop-mini {position:absolute;left:54%;bottom:4.2%;padding:.4cqw .65cqw;background:#4777a9;color:#071a3e;font:900 .94cqw 'Coupon Archivo',Arial;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.shop-scene[data-enter] .shop-frame{animation:shop-arrive .16s ease-out}@keyframes shop-arrive{from{opacity:.82}to{opacity:1}}}
