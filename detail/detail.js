@@ -13,6 +13,7 @@
   const repeatAt = {monika:1.65,yuri:1.65,sayori:1.80,natsuki:1.75};
   const favorites = new Set();
   let muted = false;
+  let couponFill;
   let screen, media, options, previewId, offerId, dialog, previewTimeout, submitted = false;
 
   function releaseMedia() {
@@ -26,6 +27,8 @@
   }
 
   function stop() {
+    couponFill?.cancel();
+    couponFill = null;
     releaseMedia();
     document.removeEventListener('keydown', keydown);
     screen?.remove();
@@ -185,7 +188,28 @@
       if (options.owned) { if(!options.equipped) options.onEquip?.(); return; }
       submitted = true;
       cta.disabled = true;
-      options.onBuy?.();
+      cta.setAttribute('aria-busy','true');
+      // Match the clockwise pink ring around the recorded purchase icon.
+      const ring = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      ring.setAttribute('viewBox','0 0 40 40');
+      ring.setAttribute('preserveAspectRatio','none');
+      ring.setAttribute('aria-hidden','true');
+      Object.assign(ring.style,{position:'absolute',left:'4.9%',top:'25%',width:'13.3%',height:'49%',pointerEvents:'none'});
+      const arc = document.createElementNS(ring.namespaceURI,'circle');
+      arc.setAttribute('cx','20');
+      arc.setAttribute('cy','20');
+      arc.setAttribute('r','16');
+      arc.setAttribute('fill','none');
+      arc.setAttribute('stroke','#ff007a');
+      arc.setAttribute('stroke-width','8');
+      arc.setAttribute('transform','rotate(-90 20 20)');
+      const length = 2*Math.PI*16;
+      arc.style.strokeDasharray = String(length);
+      ring.append(arc);
+      cta.append(ring);
+      couponFill = arc.animate([{strokeDashoffset:String(length)},{strokeDashoffset:'0'}],
+        {duration:520,easing:'linear',fill:'forwards'});
+      couponFill.onfinish = () => { if (cta.isConnected) options.onBuy?.(); };
     });
     if (eligible && !options.owned) cta.append(image('use-coupon.png','',''));
     else cta.textContent = label.toUpperCase();
