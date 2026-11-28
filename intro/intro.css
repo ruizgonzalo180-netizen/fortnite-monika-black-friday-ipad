@@ -1,0 +1,11 @@
+.miku-intro, .miku-intro .mki-picture, .miku-intro .mki-controls { position:absolute; inset:0; width:100%; height:100%; }
+.miku-intro { overflow:hidden; background:#171619; container-type:size; isolation:isolate; user-select:none; -webkit-user-select:none; touch-action:manipulation; }
+.miku-intro .mki-picture { display:block; object-fit:fill; pointer-events:none; }
+.miku-intro .mki-picture[hidden] { display:none; }
+.mki-controls button, .mki-folder, .mki-search, .mki-balance { position:absolute; box-sizing:border-box; }
+.mki-controls button { appearance:none; -webkit-appearance:none; margin:0; padding:0; border:0; border-radius:8px; background:transparent; -webkit-tap-highlight-color:transparent; font:inherit; }
+.mki-controls button:focus-visible { outline:3px solid white; outline-offset:-2px; }
+.mki-folder,.mki-search { display:grid; place-items:center; white-space:nowrap; pointer-events:none; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; letter-spacing:normal; }
+.mki-folder { color:#38373a; font-size:1.08cqw; font-weight:500; }
+.mki-search { color:#c1bfc3; background:#3f3d40; font-size:1.58cqw; border-radius:100vmax; font-weight:400; }
+.mki-balance { pointer-events:none; }
